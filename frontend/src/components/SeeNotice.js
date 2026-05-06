@@ -11,13 +11,14 @@ const SeeNotice = () => {
     const { noticesList, loading, error, response } = useSelector((state) => state.notice);
 
     useEffect(() => {
+        if (!currentUser) return;
+
         if (currentRole === "Admin") {
             dispatch(getAllNotices(currentUser._id, "Notice"));
-        }
-        else {
+        } else {
             dispatch(getAllNotices(currentUser.school._id, "Notice"));
         }
-    }, [dispatch]);
+    }, [dispatch, currentRole, currentUser]);
 
     if (error) {
         console.log(error);
